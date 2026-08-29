@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eat Complete — Your Smart Nutrition Assistant</title>
+  <meta name="description" content="Eat Complete is your smart nutrition assistant. Get personalised restaurant recommendations, AI food scanning, and meal suggestions tailored to your health goals.">
+  <style>
+    :root {
+      --forest:  #0F1C14;
+      --leaf:    #63997A;
+      --mist:    #F4F9F5;
+      --bark:    #1C2B22;
+      --dew:     #A8C8B4;
+      --cloud:   #FFFFFF;
+      --border:  #D6EADD;
+      --card-bg: #FFFFFF;
+      --card-shadow: 0 1px 4px rgba(20,50,30,0.07), 0 0 0 1px var(--border);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--mist);
+      color: var(--bark);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .hero {
+      background: var(--forest);
+      padding: 88px 24px 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 400px;
+      top: -100px; left: 50%; transform: translateX(-50%);
+      background: radial-gradient(ellipse, rgba(99,153,122,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .app-icon {
+      width: 92px; height: 92px;
+      border-radius: 22px;
+      background: var(--leaf);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 32px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+      flex-shrink: 0;
+      position: relative;
+    }
+    .hero h1 {
+      font-size: clamp(42px, 9vw, 78px);
+      font-weight: 800;
+      color: var(--cloud);
+      letter-spacing: -2.5px;
+      line-height: 1.0;
+      text-wrap: balance;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: 19px;
+      color: var(--dew);
+      max-width: 380px;
+      line-height: 1.55;
+      margin-bottom: 40px;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--cloud);
+      color: var(--forest);
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.2px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.3); }
+    .cta:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+    .cta svg { width: 18px; height: 18px; fill: var(--forest); flex-shrink: 0; }
+    .features { background: var(--mist); padding: 88px 24px; }
+    .section-inner { max-width: 960px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.14em; color: var(--leaf); margin-bottom: 10px;
+    }
+    .section-heading {
+      font-size: clamp(24px, 4vw, 34px); font-weight: 700;
+      letter-spacing: -0.8px; color: var(--bark); text-wrap: balance;
+      margin-bottom: 52px; max-width: 480px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .card { background: var(--card-bg); border-radius: 16px; padding: 28px 24px 30px; box-shadow: var(--card-shadow); }
+    .card-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(99,153,122,0.1);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .card-icon svg { width: 20px; height: 20px; stroke: var(--leaf); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .card h3 { font-size: 15px; font-weight: 700; color: var(--bark); margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: var(--bark); opacity: 0.65; line-height: 1.65; }
+    .about { background: var(--forest); padding: 88px 24px; }
+    .about-inner {
+      max-width: 860px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      gap: 64px; align-items: start;
+    }
+    @media (max-width: 640px) { .about-inner { grid-template-columns: 1fr; gap: 40px; } }
+    .about-name-block .eyebrow { color: var(--dew); opacity: 0.7; }
+    .about-name {
+      font-size: clamp(40px, 7vw, 64px); font-weight: 800;
+      color: var(--cloud); letter-spacing: -2px; line-height: 0.95;
+      text-wrap: balance; margin-bottom: 20px;
+    }
+    .about-name span { display: block; color: var(--leaf); }
+    .about-school { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dew); opacity: 0.6; }
+    .about-bio { padding-top: 4px; }
+    .about-bio p { font-size: 15px; color: var(--dew); line-height: 1.8; margin-bottom: 16px; max-width: 52ch; }
+    .about-bio p:last-child { margin-bottom: 0; }
+    .highlight-pill {
+      display: inline-block; background: rgba(99,153,122,0.15);
+      color: var(--leaf); border: 1px solid rgba(99,153,122,0.25);
+      border-radius: 50px; font-size: 12px; font-weight: 600;
+      padding: 4px 12px; margin: 4px 4px 4px 0;
+    }
+    footer { background: var(--forest); border-top: 1px solid rgba(255,255,255,0.06); padding: 28px 24px; text-align: center; }
+    footer p { font-size: 13px; color: var(--dew); opacity: 0.5; }
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+      .reveal.visible { opacity: 1; transform: none; }
+      .reveal-delay-1 { transition-delay: 0.08s; }
+      .reveal-delay-2 { transition-delay: 0.16s; }
+      .reveal-delay-3 { transition-delay: 0.24s; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="app-icon">
+    <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+    </svg>
+  </div>
+  <h1>Eat Complete</h1>
+  <p class="hero-sub">Your smart nutrition assistant.</p>
+  <a class="cta" href="https://apps.apple.com/us/app/eat-complete/id6789246574" aria-label="Download on the App Store" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+    Download on the App Store
+  </a>
+</section>
+
+<section class="features">
+  <div class="section-inner">
+    <p class="eyebrow">What it does</p>
+    <h2 class="section-heading">Every meal, made smarter.</h2>
+    <div class="grid">
+      <div class="card reveal">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+        </div>
+        <h3>Restaurant Meal Advisor</h3>
+        <p>Tell us where you're eating. Eat Complete fetches the real menu and recommends the best dishes for your specific health goals.</p>
+      </div>
+      <div class="card reveal reveal-delay-1">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
+        </div>
+        <h3>Smart Food Scan</h3>
+        <p>Point your camera at any meal. AI identifies what's on your plate, estimates calories and macros, and logs it automatically.</p>
+      </div>
+      <div class="card reveal reveal-delay-2">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm0 4v8l4 2"/></svg>
+        </div>
+        <h3>Personalised Meal Suggestions</h3>
+        <p>Set your goals once. Get meal ideas tailored to your health profile, not generic calorie counts.</p>
+      </div>
+      <div class="card reveal reveal-delay-3">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Apple Health Integration</h3>
+        <p>Reads your activity and sleep from Apple Health to fine-tune your daily calorie targets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="about-inner">
+    <div class="about-name-block">
+      <p class="eyebrow">About the developer</p>
+      <h2 class="about-name">Vihaan<span>Doshi</span></h2>
+      <p class="about-school">Irvington High School</p>
+    </div>
+    <div class="about-bio">
+      <p>Vihaan Doshi is currently an incoming senior at Irvington High School. He has had a passion for STEM from an early age and continues to explore it through various projects and competitions.</p>
+      <p>As a member of FTC Team 19862, he contributed to the team's success in winning the NorCal Regionals last year. In 2024, he was also recognized as a NorCal Hacks Track Winner and created an innovative project to help people with bad posture at BlueStamp Engineering.</p>
+      <p>Vihaan is also familiar with Python and HTML, with additional knowledge in creating VR games using Unity.</p>
+      <div style="margin-top:20px; display:flex; flex-wrap:wrap;">
+        <span class="highlight-pill">FTC NorCal Regionals Winner</span>
+        <span class="highlight-pill">NorCal Hacks Track Winner</span>
+        <span class="highlight-pill">BlueStamp Engineering</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Eat Complete</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
